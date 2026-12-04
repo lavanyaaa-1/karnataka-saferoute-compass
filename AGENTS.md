@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- No separate Python/FastAPI backend: the stack only supports TanStack Start, so sample data (src/lib/data.ts) and scoring (src/lib/risk-model.ts) run in the app.
+- Risk scoring is a labelled demonstration heuristic; keep `predictRisk`'s input/output shape so a real ML model can replace it without UI changes.
+- Leaflet maps load only in the browser via src/components/app/lazy-maps.tsx (Leaflet touches window at import).
+- Routes come from the public OSRM demo server with a synthetic fallback shown with a notice when it is unreachable.
