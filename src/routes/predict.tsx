@@ -7,10 +7,10 @@ import { Label } from "@/components/ui/label";
 import { HOTSPOTS } from "@/lib/data";
 import { pageHead } from "@/lib/head";
 import { predictRisk, validateInput, ROAD_TYPES, WEATHER_OPTS, TRAFFIC_OPTS, TIME_OPTS, SURFACE_OPTS, type RiskResult } from "@/lib/risk-model";
-import { PageHeader, Panel, RiskBadge, DemoNotice } from "@/components/app/ui-bits";
+import { PageHeader, Panel, RiskBadge, DemoNotice, DataSourceNotice } from "@/components/app/ui-bits";
 
 export const Route = createFileRoute("/predict")({
-  head: () => pageHead("Accident Risk Prediction", "Calculate an accident risk score and get safety recommendations for any Karnataka location."),
+  head: () => pageHead("Karnataka Risk Analysis", "Demonstration road-condition risk estimates with optional verified 2025 Karnataka Police regional severity context."),
   component: Predict,
 });
 
@@ -35,7 +35,7 @@ function Predict() {
   const pickPreset = (id: string) => {
     const h = HOTSPOTS.find((x) => x.id === id);
     if (!h) return;
-    setF((p) => ({ ...p, location: h.name, lat: String(h.lat), lng: String(h.lng), roadType: (ROAD_TYPES as readonly string[]).includes(h.roadType) ? h.roadType : "National Highway" }));
+    setF((p) => ({ ...p, location: h.name, lat: String(h.lat), lng: String(h.lng) }));
   };
 
   const submit = (e: FormEvent) => {
@@ -52,15 +52,16 @@ function Predict() {
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-8">
-      <PageHeader eyebrow="Module 3" title="Accident risk prediction" desc="Enter road and environment conditions to estimate the accident risk at a location." />
+      <PageHeader eyebrow="Demonstration estimate · Official regional context" title="Accident risk analysis" desc="Road-condition estimates are not validated probabilities. A selected police unit adds 2025 aggregate severity context, not street-level accident history." />
+      <div className="mb-6"><DataSourceNotice /></div>
       <div className="grid gap-6 lg:grid-cols-[1.1fr_1fr]">
         <Panel title="Road & conditions">
           <form onSubmit={submit} className="space-y-4" noValidate>
             <div className="space-y-1.5">
-              <Label htmlFor="preset">Quick-fill from a known Karnataka location</Label>
+              <Label htmlFor="preset">Police-unit reference centre (regional context)</Label>
               <select id="preset" className={selCls} defaultValue="" onChange={(e) => pickPreset(e.target.value)}>
-                <option value="" disabled>Choose a location…</option>
-                {HOTSPOTS.map((h) => <option key={h.id} value={h.id}>{h.name} — {h.district}</option>)}
+                <option value="" disabled>Choose a police unit…</option>
+                {HOTSPOTS.map((h) => <option key={h.id} value={h.id}>{h.name}</option>)}
               </select>
             </div>
             <div className="space-y-1.5"><Label htmlFor="location">Location</Label><Input id="location" value={f.location} onChange={(e) => set("location")(e.target.value)} /></div>
@@ -102,7 +103,7 @@ function Predict() {
                     <p className="mt-2 text-xs text-muted-foreground">{result.modelLabel}</p>
                     <div className="mt-3 flex flex-wrap justify-center gap-2 sm:justify-start">
                       <Button asChild size="sm" variant="outline"><Link to="/map">See on risk map</Link></Button>
-                      <Button asChild size="sm" variant="outline"><Link to="/routes">Find a safer route</Link></Button>
+                      <Button asChild size="sm" variant="outline"><Link to="/routes">Compare routes</Link></Button>
                     </div>
                   </div>
                 </div>

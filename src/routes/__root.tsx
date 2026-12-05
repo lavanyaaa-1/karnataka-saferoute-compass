@@ -133,7 +133,7 @@ function RootComponent() {
         <Outlet />
       </main>
       <footer className="border-t bg-card py-6 text-center text-xs text-muted-foreground">
-        SafeRoute KA · Demonstration project using synthetic sample data for Karnataka, India · Map © OpenStreetMap contributors
+        SafeRoute KA · Karnataka Police 2025 aggregate statistics · Risk estimates are demonstration heuristics · Map © OpenStreetMap contributors
       </footer>
     </QueryClientProvider>
   );

@@ -64,14 +64,11 @@ export function predictRisk(i: RiskInput): RiskResult {
     { label: `Surface: ${i.surface}`, points: W.surface[i.surface] ?? 0 },
     { label: `Speed limit: ${i.speedLimit} km/h`, points: Math.round(Math.max(0, Math.min(16, (i.speedLimit - 30) / 6))) },
   ];
-  let nearest: { name: string; km: number; score: number } | null = null;
-  for (const h of HOTSPOTS) {
-    const km = haversineKm([i.lat, i.lng], [h.lat, h.lng]);
-    if (!nearest || km < nearest.km) nearest = { name: h.name, km, score: h.score };
-  }
-  if (nearest) {
-    const prox = nearest.km < 15 ? Math.round((nearest.score / 100) * 14 * (1 - nearest.km / 15)) : 0;
-    factors.push({ label: `Historical hotspot proximity (${nearest.name}, ${nearest.km.toFixed(1)} km)`, points: prox });
+  // Only an explicitly chosen unit reference preset can supply regional context.
+  // Nearest-centre inference would wrongly treat a reference pin as a crash site.
+  const unit = HOTSPOTS.find((h) => h.name === i.location && haversineKm([i.lat, i.lng], [h.lat, h.lng]) < 0.1);
+  if (unit) {
+    factors.push({ label: `2025 regional severity context: ${unit.name} (${unit.fatalCases} fatal / ${unit.accidents} crashes; Annexure 1, not local crash proximity)`, points: Math.round((unit.score / 100) * 14) });
   }
   // interaction: rain/fog on high-speed or ghat roads
   if ((i.weather === "Heavy Rain" || i.weather === "Fog") && (i.speedLimit >= 80 || i.roadType === "Ghat Road")) {
@@ -91,27 +88,12 @@ export function predictRisk(i: RiskInput): RiskResult {
   rec.push("Always wear a seatbelt or ISI-certified helmet and never drive after drinking.");
   return {
     score, level, factors: factors.sort((a, b) => b.points - a.points), recommendations: rec,
-    nearestHotspot: nearest ? { name: nearest.name, km: nearest.km } : null,
-    modelLabel: "Demonstration scoring algorithm (weighted heuristic, not a trained ML model)",
+    nearestHotspot: null,
+    modelLabel: unit ? "Demonstration heuristic with verified 2025 regional context — not trained ML or a crash probability" : "Demonstration conditions heuristic — no verified street-level accident data; not trained ML",
   };
 }
 
-// Route risk: hotspot exposure along a polyline, normalised to 0-100.
-export function routeRisk(path: Array<[number, number]>): { score: number; hotspots: string[] } {
-  const hits = new Map<string, number>();
-  const step = Math.max(1, Math.floor(path.length / 400));
-  for (let k = 0; k < path.length; k += step) {
-    const p = path[k];
-    if (!p) continue;
-    for (const h of HOTSPOTS) {
-      const d = haversineKm(p, [h.lat, h.lng]);
-      if (d < 3) {
-        const v = h.score * (1 - d / 3);
-        if (v > (hits.get(h.name) ?? 0)) hits.set(h.name, v);
-      }
-    }
-  }
-  const exposure = [...hits.values()].reduce((s, v) => s + v, 0);
-  const score = Math.round(Math.min(100, 15 + exposure / 4));
-  return { score, hotspots: [...hits.keys()] };
+// Aggregates cannot establish route-level exposure. Keep missing evidence explicit.
+export function routeRisk(_path: Array<[number, number]>): { score: number | null; hotspots: string[] } {
+  return { score: null, hotspots: [] };
 }

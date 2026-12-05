@@ -30,7 +30,10 @@ use the editor.
 <!-- LOVABLE:END -->
 
 ## Project rules
-- No separate Python/FastAPI backend: the stack only supports TanStack Start, so sample data (src/lib/data.ts) and scoring (src/lib/risk-model.ts) run in the app.
+- No separate Python/FastAPI backend: bundled accident aggregates and scoring run in TanStack Start so no unsupported service is required.
 - Risk scoring is a labelled demonstration heuristic; keep `predictRisk`'s input/output shape so a real ML model can replace it without UI changes.
 - Leaflet maps load only in the browser via src/components/app/lazy-maps.tsx (Leaflet touches window at import).
 - Routes come from the public OSRM demo server with a synthetic fallback shown with a notice when it is unreachable.
+- Keep official report aggregates in a source-linked, reconciled snapshot separate from derived severity indices and demonstration scoring; this prevents estimates from being passed off as observed records.
+- Map police units at explicitly approximate reference centres, never infer crash proximity or route exposure from them; aggregate geography cannot locate individual accidents.
+- Without verified geocoded incident data, route risk is unavailable and route recommendations use distance/time only; this prevents unsupported safety recommendations.

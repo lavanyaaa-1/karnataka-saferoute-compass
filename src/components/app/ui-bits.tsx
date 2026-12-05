@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import type { RiskLevel } from "@/lib/data";
+import { OFFICIAL_SOURCE } from "@/lib/official-data";
 import { cn } from "@/lib/utils";
 
 export function PageHeader({ eyebrow, title, desc, children }: { eyebrow: string; title: string; desc: string; children?: ReactNode }) {
@@ -53,8 +54,18 @@ export function RiskBadge({ level }: { level: RiskLevel }) {
 export function DemoNotice() {
   return (
     <p className="rounded-lg border border-risk-medium/40 bg-risk-medium/10 px-3 py-2 text-xs text-foreground">
-      Demonstration mode: risk scores come from a transparent weighted scoring algorithm and synthetic sample data, not from a trained machine-learning model or official records.
+      Risk estimates are demonstration heuristics, not trained ML, official risk ratings or accident probabilities. Verified 2025 police-unit totals provide regional context only; they do not identify individual crash sites or prove a route is safe.
     </p>
+  );
+}
+
+export function DataSourceNotice() {
+  return (
+    <div className="space-y-2 border-l-4 border-accent bg-muted px-4 py-3 text-xs text-muted-foreground">
+      <p><a className="font-semibold text-primary underline" href={OFFICIAL_SOURCE.url} target="_blank" rel="noreferrer">{OFFICIAL_SOURCE.title}</a> · {OFFICIAL_SOURCE.publisher}</p>
+      <p>Coverage: {OFFICIAL_SOURCE.period}. Checked {OFFICIAL_SOURCE.checkedOn}. Official aggregate tables, not incident-level records. The report tables take precedence over conflicting news summaries.</p>
+      <p>2026: no official statewide dataset was verified in this update. Partial-year press figures are excluded; 2025 is not presented as live or 2026 data.</p>
+    </div>
   );
 }
 

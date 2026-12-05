@@ -1,4 +1,4 @@
-// Route alternatives from the public OSRM demo server, scored with the demonstration risk model.
+// OSRM route alternatives. Without geocoded accident evidence, rank travel overhead only.
 import { haversineKm, routeRisk } from "./risk-model";
 import { levelFor, type RiskLevel } from "./data";
 
@@ -8,8 +8,8 @@ export interface RouteOption {
   path: Array<[number, number]>;
   distanceKm: number;
   durationMin: number;
-  risk: number;
-  level: RiskLevel;
+  risk: number | null;
+  level: RiskLevel | null;
   hotspots: string[];
   combined: number;
   recommended: boolean;
@@ -71,13 +71,16 @@ export async function findRoutes(a: Pt, b: Pt): Promise<{ routes: RouteOption[];
     distanceKm: s.distanceKm,
     durationMin: s.durationMin,
     risk: s.risk,
-    level: levelFor(s.risk),
+    level: s.risk === null ? null : levelFor(s.risk),
     hotspots: s.hotspots,
-    // weighted: 60% risk, 25% distance overhead, 15% time overhead (lower is better)
-    combined: Math.round(s.risk * 0.6 + ((s.distanceKm / minD - 1) * 100) * 0.25 + ((s.durationMin / minT - 1) * 100) * 0.15),
+    // The missing risk term is never replaced with a low score.
+    combined: Math.round(((s.distanceKm / minD - 1) * 100) * 0.625 + ((s.durationMin / minT - 1) * 100) * 0.375),
     recommended: false,
   }));
-  const best = routes.reduce((b2, r) => (r.combined < b2.combined ? r : b2), routes[0]!);
-  best.recommended = true;
+  const first = routes[0];
+  if (first) {
+    const best = routes.reduce((b2, r) => (r.combined < b2.combined ? r : b2), first);
+    best.recommended = true;
+  }
   return { routes, usedFallback };
 }

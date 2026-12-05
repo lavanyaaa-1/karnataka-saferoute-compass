@@ -1,0 +1,645 @@
+{
+  "source": {
+    "title": "Road Accidents in Karnataka \u2013 2025",
+    "publisher": "Karnataka State Police \u00b7 State Crime Records Bureau",
+    "url": "https://ksp.karnataka.gov.in/storage/pdf-files/RoadAccidents_Report_2025.pdf",
+    "period": "1 January\u201331 December 2025",
+    "checkedOn": "2026-12-04",
+    "references": {
+      "units": "Annexure 1 (report page 46)",
+      "monthly": "Table 6.2",
+      "weather": "Table 3.8",
+      "time": "Table 6.3",
+      "severity": "Annexure 7"
+    }
+  },
+  "totals": {
+    "accidents": 43141,
+    "fatalities": 12343,
+    "injuries": 54130,
+    "fatalCases": 11544,
+    "nonFatalCases": 31597,
+    "grievousCases": 23099,
+    "minorCases": 5742,
+    "noInjuryCases": 2756
+  },
+  "units": [
+    {
+      "id": "U001",
+      "name": "Bagalkot",
+      "fatalCases": 368,
+      "fatalities": 399,
+      "nonFatalCases": 507,
+      "injuries": 1256,
+      "accidents": 875,
+      "centre": [
+        16.1725,
+        75.6557
+      ]
+    },
+    {
+      "id": "U002",
+      "name": "Ballari",
+      "fatalCases": 225,
+      "fatalities": 242,
+      "nonFatalCases": 340,
+      "injuries": 654,
+      "accidents": 565,
+      "centre": [
+        15.1394,
+        76.9214
+      ]
+    },
+    {
+      "id": "U003",
+      "name": "Belagavi City",
+      "fatalCases": 153,
+      "fatalities": 158,
+      "nonFatalCases": 398,
+      "injuries": 652,
+      "accidents": 551,
+      "centre": [
+        15.8497,
+        74.4977
+      ]
+    },
+    {
+      "id": "U004",
+      "name": "Belagavi Dist",
+      "fatalCases": 755,
+      "fatalities": 802,
+      "nonFatalCases": 1297,
+      "injuries": 3062,
+      "accidents": 2052,
+      "centre": [
+        15.99,
+        74.62
+      ]
+    },
+    {
+      "id": "U005",
+      "name": "Bengaluru City",
+      "fatalCases": 957,
+      "fatalities": 999,
+      "nonFatalCases": 4502,
+      "injuries": 4825,
+      "accidents": 5459,
+      "centre": [
+        12.9767,
+        77.5713
+      ]
+    },
+    {
+      "id": "U006",
+      "name": "Bengaluru Dist",
+      "fatalCases": 593,
+      "fatalities": 631,
+      "nonFatalCases": 1478,
+      "injuries": 2230,
+      "accidents": 2071,
+      "centre": [
+        13.2846,
+        77.7298
+      ]
+    },
+    {
+      "id": "U007",
+      "name": "Bengaluru South",
+      "fatalCases": 405,
+      "fatalities": 435,
+      "nonFatalCases": 1099,
+      "injuries": 1674,
+      "accidents": 1504,
+      "centre": [
+        12.7209,
+        77.2799
+      ]
+    },
+    {
+      "id": "U008",
+      "name": "Bidar",
+      "fatalCases": 329,
+      "fatalities": 344,
+      "nonFatalCases": 739,
+      "injuries": 1490,
+      "accidents": 1068,
+      "centre": [
+        17.9104,
+        77.5199
+      ]
+    },
+    {
+      "id": "U009",
+      "name": "Chamarajanagar",
+      "fatalCases": 221,
+      "fatalities": 247,
+      "nonFatalCases": 600,
+      "injuries": 1286,
+      "accidents": 821,
+      "centre": [
+        11.9261,
+        76.9437
+      ]
+    },
+    {
+      "id": "U010",
+      "name": "Chickballapura",
+      "fatalCases": 352,
+      "fatalities": 384,
+      "nonFatalCases": 595,
+      "injuries": 1033,
+      "accidents": 947,
+      "centre": [
+        13.4355,
+        77.7315
+      ]
+    },
+    {
+      "id": "U011",
+      "name": "Chikkamagaluru",
+      "fatalCases": 211,
+      "fatalities": 226,
+      "nonFatalCases": 678,
+      "injuries": 1184,
+      "accidents": 889,
+      "centre": [
+        13.3153,
+        75.7754
+      ]
+    },
+    {
+      "id": "U012",
+      "name": "Chitradurga",
+      "fatalCases": 384,
+      "fatalities": 425,
+      "nonFatalCases": 1166,
+      "injuries": 2313,
+      "accidents": 1550,
+      "centre": [
+        14.2251,
+        76.398
+      ]
+    },
+    {
+      "id": "U013",
+      "name": "Dakshina Kannada",
+      "fatalCases": 136,
+      "fatalities": 144,
+      "nonFatalCases": 689,
+      "injuries": 1177,
+      "accidents": 825,
+      "centre": [
+        12.85,
+        75.05
+      ]
+    },
+    {
+      "id": "U014",
+      "name": "Davanagere",
+      "fatalCases": 299,
+      "fatalities": 319,
+      "nonFatalCases": 755,
+      "injuries": 1457,
+      "accidents": 1054,
+      "centre": [
+        14.4644,
+        75.9218
+      ]
+    },
+    {
+      "id": "U015",
+      "name": "Dharwad",
+      "fatalCases": 205,
+      "fatalities": 234,
+      "nonFatalCases": 274,
+      "injuries": 790,
+      "accidents": 479,
+      "centre": [
+        15.4589,
+        75.0078
+      ]
+    },
+    {
+      "id": "U016",
+      "name": "Gadag",
+      "fatalCases": 154,
+      "fatalities": 170,
+      "nonFatalCases": 162,
+      "injuries": 511,
+      "accidents": 316,
+      "centre": [
+        15.4325,
+        75.638
+      ]
+    },
+    {
+      "id": "U017",
+      "name": "Hassan",
+      "fatalCases": 501,
+      "fatalities": 536,
+      "nonFatalCases": 1602,
+      "injuries": 2204,
+      "accidents": 2103,
+      "centre": [
+        13.0072,
+        76.0962
+      ]
+    },
+    {
+      "id": "U018",
+      "name": "Haveri",
+      "fatalCases": 258,
+      "fatalities": 282,
+      "nonFatalCases": 539,
+      "injuries": 1243,
+      "accidents": 797,
+      "centre": [
+        14.7951,
+        75.3991
+      ]
+    },
+    {
+      "id": "U019",
+      "name": "Hubballi Dharwad City",
+      "fatalCases": 100,
+      "fatalities": 101,
+      "nonFatalCases": 269,
+      "injuries": 375,
+      "accidents": 369,
+      "centre": [
+        15.3647,
+        75.124
+      ]
+    },
+    {
+      "id": "U020",
+      "name": "K.G.F",
+      "fatalCases": 67,
+      "fatalities": 81,
+      "nonFatalCases": 154,
+      "injuries": 264,
+      "accidents": 221,
+      "centre": [
+        12.958,
+        78.271
+      ]
+    },
+    {
+      "id": "U021",
+      "name": "Kalaburagi",
+      "fatalCases": 280,
+      "fatalities": 316,
+      "nonFatalCases": 586,
+      "injuries": 1143,
+      "accidents": 866,
+      "centre": [
+        17.17,
+        76.99
+      ]
+    },
+    {
+      "id": "U022",
+      "name": "Kalaburagi City",
+      "fatalCases": 116,
+      "fatalities": 125,
+      "nonFatalCases": 415,
+      "injuries": 601,
+      "accidents": 531,
+      "centre": [
+        17.3297,
+        76.8343
+      ]
+    },
+    {
+      "id": "U023",
+      "name": "Karnataka Railways",
+      "fatalCases": 2,
+      "fatalities": 2,
+      "nonFatalCases": 1,
+      "injuries": 2,
+      "accidents": 3
+    },
+    {
+      "id": "U024",
+      "name": "Kodagu",
+      "fatalCases": 61,
+      "fatalities": 67,
+      "nonFatalCases": 439,
+      "injuries": 626,
+      "accidents": 500,
+      "centre": [
+        12.4244,
+        75.7382
+      ]
+    },
+    {
+      "id": "U025",
+      "name": "Kolar",
+      "fatalCases": 260,
+      "fatalities": 282,
+      "nonFatalCases": 514,
+      "injuries": 783,
+      "accidents": 774,
+      "centre": [
+        13.1367,
+        78.1292
+      ]
+    },
+    {
+      "id": "U026",
+      "name": "Koppal",
+      "fatalCases": 267,
+      "fatalities": 286,
+      "nonFatalCases": 438,
+      "injuries": 1111,
+      "accidents": 705,
+      "centre": [
+        15.3506,
+        76.1556
+      ]
+    },
+    {
+      "id": "U027",
+      "name": "Mandya",
+      "fatalCases": 469,
+      "fatalities": 499,
+      "nonFatalCases": 1936,
+      "injuries": 3166,
+      "accidents": 2405,
+      "centre": [
+        12.5218,
+        76.8951
+      ]
+    },
+    {
+      "id": "U028",
+      "name": "Mangaluru City",
+      "fatalCases": 165,
+      "fatalities": 171,
+      "nonFatalCases": 849,
+      "injuries": 1225,
+      "accidents": 1014,
+      "centre": [
+        12.9141,
+        74.856
+      ]
+    },
+    {
+      "id": "U029",
+      "name": "Mysuru City",
+      "fatalCases": 173,
+      "fatalities": 183,
+      "nonFatalCases": 833,
+      "injuries": 1079,
+      "accidents": 1006,
+      "centre": [
+        12.2958,
+        76.6394
+      ]
+    },
+    {
+      "id": "U030",
+      "name": "Mysuru Dist",
+      "fatalCases": 485,
+      "fatalities": 500,
+      "nonFatalCases": 1822,
+      "injuries": 2825,
+      "accidents": 2307,
+      "centre": [
+        12.17,
+        76.75
+      ]
+    },
+    {
+      "id": "U031",
+      "name": "Raichur",
+      "fatalCases": 289,
+      "fatalities": 295,
+      "nonFatalCases": 341,
+      "injuries": 920,
+      "accidents": 630,
+      "centre": [
+        16.212,
+        77.3439
+      ]
+    },
+    {
+      "id": "U032",
+      "name": "Shivamogga",
+      "fatalCases": 346,
+      "fatalities": 368,
+      "nonFatalCases": 1067,
+      "injuries": 2070,
+      "accidents": 1413,
+      "centre": [
+        13.9299,
+        75.5681
+      ]
+    },
+    {
+      "id": "U033",
+      "name": "Tumakuru",
+      "fatalCases": 693,
+      "fatalities": 738,
+      "nonFatalCases": 1866,
+      "injuries": 3188,
+      "accidents": 2559,
+      "centre": [
+        13.3409,
+        77.101
+      ]
+    },
+    {
+      "id": "U034",
+      "name": "Udupi",
+      "fatalCases": 258,
+      "fatalities": 266,
+      "nonFatalCases": 850,
+      "injuries": 1259,
+      "accidents": 1108,
+      "centre": [
+        13.3409,
+        74.7421
+      ]
+    },
+    {
+      "id": "U035",
+      "name": "Uttara Kannada",
+      "fatalCases": 198,
+      "fatalities": 220,
+      "nonFatalCases": 611,
+      "injuries": 1757,
+      "accidents": 809,
+      "centre": [
+        14.8137,
+        74.129
+      ]
+    },
+    {
+      "id": "U036",
+      "name": "Vijayanagara",
+      "fatalCases": 214,
+      "fatalities": 226,
+      "nonFatalCases": 347,
+      "injuries": 787,
+      "accidents": 561,
+      "centre": [
+        15.2695,
+        76.3871
+      ]
+    },
+    {
+      "id": "U037",
+      "name": "Vijayapur",
+      "fatalCases": 427,
+      "fatalities": 450,
+      "nonFatalCases": 570,
+      "injuries": 1268,
+      "accidents": 997,
+      "centre": [
+        16.8302,
+        75.71
+      ]
+    },
+    {
+      "id": "U038",
+      "name": "Yadgir",
+      "fatalCases": 168,
+      "fatalities": 190,
+      "nonFatalCases": 269,
+      "injuries": 640,
+      "accidents": 437,
+      "centre": [
+        16.7623,
+        77.1442
+      ]
+    }
+  ],
+  "monthly": [
+    {
+      "month": "Jan",
+      "accidents": 3866,
+      "fatalities": 1128
+    },
+    {
+      "month": "Feb",
+      "accidents": 3552,
+      "fatalities": 1100
+    },
+    {
+      "month": "Mar",
+      "accidents": 3583,
+      "fatalities": 1111
+    },
+    {
+      "month": "Apr",
+      "accidents": 3642,
+      "fatalities": 1071
+    },
+    {
+      "month": "May",
+      "accidents": 3886,
+      "fatalities": 1177
+    },
+    {
+      "month": "Jun",
+      "accidents": 3406,
+      "fatalities": 957
+    },
+    {
+      "month": "Jul",
+      "accidents": 3213,
+      "fatalities": 863
+    },
+    {
+      "month": "Aug",
+      "accidents": 3350,
+      "fatalities": 895
+    },
+    {
+      "month": "Sep",
+      "accidents": 3224,
+      "fatalities": 854
+    },
+    {
+      "month": "Oct",
+      "accidents": 3731,
+      "fatalities": 1017
+    },
+    {
+      "month": "Nov",
+      "accidents": 3662,
+      "fatalities": 1012
+    },
+    {
+      "month": "Dec",
+      "accidents": 4026,
+      "fatalities": 1158
+    }
+  ],
+  "weather": [
+    {
+      "name": "Sunny / Clear",
+      "accidents": 34090,
+      "fatalities": 10060
+    },
+    {
+      "name": "Rainy",
+      "accidents": 3623,
+      "fatalities": 962
+    },
+    {
+      "name": "Foggy / Misty",
+      "accidents": 2331,
+      "fatalities": 665
+    },
+    {
+      "name": "Hail / Sleet",
+      "accidents": 298,
+      "fatalities": 54
+    },
+    {
+      "name": "Others",
+      "accidents": 2799,
+      "fatalities": 602
+    }
+  ],
+  "times": [
+    {
+      "name": "06\u201309",
+      "accidents": 4249
+    },
+    {
+      "name": "09\u201312",
+      "accidents": 5640
+    },
+    {
+      "name": "12\u201315",
+      "accidents": 6237
+    },
+    {
+      "name": "15\u201318",
+      "accidents": 7670
+    },
+    {
+      "name": "18\u201321",
+      "accidents": 9080
+    },
+    {
+      "name": "21\u201324",
+      "accidents": 5357
+    },
+    {
+      "name": "00\u201303",
+      "accidents": 2404
+    },
+    {
+      "name": "03\u201306",
+      "accidents": 2307
+    },
+    {
+      "name": "Unknown",
+      "accidents": 197
+    }
+  ]
+}
